@@ -1,0 +1,193 @@
+# =====================================================================
+# maplay .gitignore
+# Goal: commit source code and small config only. No data, no caches,
+# no local tooling (Claude Code / skills), no secrets.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# Data: USGS 3DEP 1 m bare-earth DEM + other geospatial / raw data
+# ---------------------------------------------------------------------
+# Data directories at the repo root (anchored with "/" so a code
+# package like src/maplay/dem/ is NOT ignored)
+/data/
+/Data/
+/datasets/
+/raw/
+/downloads/
+/dem/
+/DEM/
+/3dep/
+/3DEP/
+/tiles/
+/output/
+/outputs/
+/results/
+
+# Raster formats (3DEP 1 m DEM tiles are GeoTIFFs: USGS_1M_*.tif,
+# plus .xml metadata and .jpg previews in the same folder)
+*.tif
+*.tiff
+*.TIF
+*.TIFF
+*.img
+*.IMG
+*.vrt
+*.ovr
+*.aux.xml
+*.dem
+*.DEM
+*.adf
+*.asc
+*.bil
+*.hdr
+*.flt
+*.jp2
+*.nc
+*.nc4
+*.h5
+*.hdf
+*.hdf5
+*.zarr/
+*.cog
+
+# Point clouds (3DEP lidar)
+*.las
+*.laz
+*.LAS
+*.LAZ
+*.copc.laz
+*.ept/
+
+# Vector / GIS formats
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.sbn
+*.sbx
+*.qix
+*.gpkg
+*.gpkg-*
+*.geojson
+*.kml
+*.kmz
+*.gdb/
+*.fgb
+*.mbtiles
+*.pmtiles
+
+# Tabular / array / model data
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.arrow
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.mat
+*.sqlite
+*.sqlite3
+*.db
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Archives (data downloads usually arrive zipped)
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.7z
+*.rar
+
+# ---------------------------------------------------------------------
+# Claude Code / agent skills (grill-me etc.) — local tooling only
+# ---------------------------------------------------------------------
+.claude/
+.agents/
+skills-lock.json
+.skill-lock.json
+CLAUDE.local.md
+
+# ---------------------------------------------------------------------
+# Caches
+# ---------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+.hypothesis/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.parcel-cache/
+.next/
+.nuxt/
+.vite/
+.turbo/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# ---------------------------------------------------------------------
+# Temporary files
+# ---------------------------------------------------------------------
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+*.log
+logs/
+*.lock.tmp
+
+# ---------------------------------------------------------------------
+# Dependencies / build artifacts
+# ---------------------------------------------------------------------
+node_modules/
+.venv/
+venv/
+env/
+.conda/
+build/
+dist/
+*.egg-info/
+.eggs/
+*.so
+
+# ---------------------------------------------------------------------
+# Secrets / environment
+# ---------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------------------------------------------------------------------
+# OS / editor
+# ---------------------------------------------------------------------
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.code-workspace
