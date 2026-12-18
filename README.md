@@ -36,3 +36,6 @@ Matplotlib's `terrain` colourmap is deliberately not used. It runs through many 
 
 - **No gap between train and test.** Test tiles come in whole 512 m blocks, but a test tile on the edge of its block touches training tiles. A road, ridge or stream that crosses that border is partly seen in training, so test errors near block edges may be slightly optimistic. The model never sees any test pixel itself.
 - **Clipping.** By construction, about 1% of training pixels exceed the global scale and are clipped to ±1. These are the highest and lowest parts of the most rugged tiles, so the model never sees them at their true height. The true heights stay in the GeoTIFF, and `clip_frac` records how much of each tile was clipped.
+
+# maplay
+Map-Lay is a project where I try to estimate the hallucination risk for an AI-filled terrain map. This project's goal is to learn the following concepts: DDPM/DDIM, mode interpolation (Score-Control), closed-form denoisers, linear probes on activations, AUROC and calibration, distribution shift, map tiles and coordinate systems, Leaflet/Folium
