@@ -23,7 +23,22 @@ Work in progress.
 3. Drop tiles with any nodata pixel, and flat tiles (height std below 0.05 m). Flat tiles are mostly lakes, which USGS flattens to a single height.
 4. Split into train and test: group tiles into 8 × 8-tile blocks (512 m squares), shuffle the blocks (seed 0), and move whole blocks to test until test holds 15% of the kept tiles.
 5. Normalise: subtract each tile's mean, divide by one global scale (the 99th percentile of |height − tile mean| over training pixels), and clip to ±1.
-6. Save tiles, rows, cols, means, split, clip_frac, scale, transform, crs, tile_size and source.
+6. Save tiles, rows, cols, means, split, clip_frac, water_frac, scale, transform, crs, tile_size and source. `water_frac` is the share of a tile's pixels at its most common exact height, which measures lake surface: 459 kept tiles are at least half lake.
+
+## Model
+
+`notebooks/02_train_ddpm.ipynb` trains a conditional DDPM that fills holes in tiles. It runs on Google Colab or a Mac.
+
+- **Inputs and loss:** three channels (the noisy tile, the hole mask, and the known pixels around the hole); the output is the predicted noise. The loss counts only pixels inside the hole.
+- **Holes during training:**
+  - 30% rectangles, like building footprints
+  - 30% straight bands, like gaps between LiDAR flight passes
+  - 30% irregular blobs, like water dropouts
+
+  Each of these covers 5–50% of the tile. The remaining 10% of holes cover the whole tile, so the model can also generate complete tiles.
+- **Network:** a U-Net built from the MNIST notebook's blocks, with base width 64, three downsamplings (64 → 8 px), and self-attention with 4 heads in two places: at 8 × 8 in the middle, and at 16 × 16 on the way up, where the fill is written; 2.75M parameters. A switch stores the attention maps, showing where each part of the fill looked, for later inspection; it is off during training.
+- **Noise and sampling:** a linear noise schedule over 1,000 steps, as in the MNIST notebook. This is the baseline; a cosine schedule is the planned first improvement. Sampling is deterministic DDIM with 100 steps, and the known pixels are kept exactly.
+- **Training:** Adam at 2e-4 with a 1,000-step warm-up, batch 64, 40,000 steps, gradient clipping at 1.0, and EMA weights (decay 0.9995, with warm-up). Training tiles get random flips and 90° rotations. On Colab's GPU it uses 16-bit mixed precision. Checkpoints are saved every 2,000 steps, plus at steps 250, 500 and 1,000 to show how the model changes early on. The run is named `cond_d16_linear`.
 
 ## How tiles are shown
 
