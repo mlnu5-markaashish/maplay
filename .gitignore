@@ -20,7 +20,10 @@
 /3DEP/
 /tiles/
 /output/
-/outputs/
+# outputs/: ignore everything except the PNG figures the notebooks save,
+# so people can see results on GitHub without running anything
+/outputs/*
+!/outputs/*.png
 /results/
 
 # Raster formats (3DEP 1 m DEM tiles are GeoTIFFs: USGS_1M_*.tif,
