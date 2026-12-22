@@ -20,10 +20,12 @@
 /3DEP/
 /tiles/
 /output/
-# outputs/: ignore everything except the PNG figures the notebooks save,
-# so people can see results on GitHub without running anything
+# outputs/: ignore everything except the PNG figures the notebooks save and
+# the PDFs of the Colab runs, so people can see results on GitHub without
+# running anything. Fills, tables and hole files stay local.
 /outputs/*
 !/outputs/*.png
+!/outputs/notebook outputs/
 /results/
 
 # Raster formats (3DEP 1 m DEM tiles are GeoTIFFs: USGS_1M_*.tif,
